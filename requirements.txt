@@ -1,3 +1,17 @@
-google-genai
-python-dotenv
-sounddevice
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+python-dotenv==1.2.4
+langchain-core==1.9.4
+langchain-google-genai==4.6.0
+langchain-openai==1.8.9
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+onnxruntime==1.32.0
+regex==2026.1.15
+pypdf==7.3.0
+python-docx==1.2.0
+
+# Original microphone CLI
+google-genai==3.8.0
+sounddevice==0.5.6

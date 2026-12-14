@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0, #172f35, transparent 65%), #091115;
+  color: #eef6fa;
+  font:
+    15px/1.55 "Segoe UI",
+    sans-serif;
+  min-height: 100vh;
+}
+main {
+  max-width: 1060px;
+  margin: auto;
+  padding: 0 5% 60px;
+}
+header,
+.row,
+nav,
+.metrics,
+.plot,
+.bars,
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid #ffffff19;
+  margin-bottom: 36px;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+h2 {
+  font-size: 21px;
+}
+p,
+label,
+button,
+.day {
+  color: #acbec7;
+  font-size: 14px;
+}
+small,
+b,
+header h2,
+.active,
+span {
+  color: #63e5c6;
+}
+small {
+  letter-spacing: 0.16em;
+  font-weight: bold;
+}
+button,
+input,
+select,
+.primary {
+  font: inherit;
+  border-radius: 12px;
+  padding: 11px 15px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+input,
+select,
+nav {
+  background: #0a151c;
+  color: inherit;
+  border: 1px solid #293d45;
+}
+nav {
+  padding: 4px;
+  border-radius: 15px;
+  gap: 2px;
+}
+button:hover,
+.active {
+  background: #20413e;
+  color: #7cffe1;
+}
+.primary {
+  display: inline-block;
+  background: #69ebcc;
+  color: #072623;
+  font-weight: 650;
+}
+.primary:hover {
+  background: #9afbe4;
+  color: #103328;
+}
+:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+article,
+.login {
+  border: 1px solid #ffffff1c;
+  background: #111f27;
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 32px);
+  box-shadow: 0 20px 48px #0002;
+}
+.login {
+  max-width: 430px;
+  margin: 6vh auto;
+  display: grid;
+  gap: 17px;
+}
+.login h1,
+.login .wave {
+  margin: 0;
+}
+.login input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.intro,
+center,
+.day {
+  text-align: center;
+}
+.intro .primary {
+  margin-top: 20px;
+}
+.wave {
+  height: 110px;
+  justify-content: center;
+  gap: 1%;
+  margin: 25px auto 8px;
+  max-width: 470px;
+}
+.wave i {
+  width: 1%;
+  background: linear-gradient(#82efd1, #46b5c5);
+  border-radius: 12px;
+  box-shadow: 0 0 22px #53f4cf33;
+}
+.live i {
+  animation: pulse 0.68s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scaleY(0.18);
+  }
+}
+.thread {
+  max-height: 38vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 24px auto;
+}
+.thread p {
+  background: #243942;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 16px 16px 3px 16px;
+  margin-left: auto;
+  width: fit-content;
+  max-width: 85%;
+}
+.compose input {
+  flex: 1;
+  min-width: 90px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+.metrics article {
+  padding: 20px;
+  color: #afc4cf;
+}
+strong {
+  display: block;
+  color: white;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.scroll {
+  overflow: auto;
+}
+.plot {
+  width: max-content;
+  min-width: 100%;
+  justify-content: space-around;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 42px,
+    #ffffff12 42px 43px
+  );
+}
+.bars {
+  height: 200px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 32px;
+  min-width: 104px;
+  margin-bottom: 6px;
+}
+.bars div {
+  width: 18px;
+  position: relative;
+  border-radius: 5px 5px 0 0;
+  background: #63e5c6;
+}
+.bars div + div {
+  background: #ac9cff;
+}
+span {
+  color: #ac9cff;
+}
+em {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px/2 monospace;
+  color: white;
+}
+aside {
+  background: #582932;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+@media (max-width: 600px) {
+  button,
+  .primary {
+    padding: 10px;
+    font-size: 13px;
+  }
+  header nav {
+    order: 3;
+  }
+  header {
+    margin-bottom: 12px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics article {
+    padding: 12px;
+  }
+  .row {
+    gap: 5px;
+  }
+}
