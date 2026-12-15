@@ -9,6 +9,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import errors, types
 
+from backend.scenario import SCENARIO_GUIDANCE
+
 
 MAX_RECORDING_SECONDS = 30
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
@@ -56,9 +58,11 @@ def stream_reply(client, model, audio):
     for chunk in client.models.generate_content_stream(
         model=model,
         contents=[
-            systemm_prompt,
             types.Part.from_bytes(data=audio, mime_type="audio/wav"),
         ],
+        config=types.GenerateContentConfig(
+            system_instruction=systemm_prompt + "\n" + SCENARIO_GUIDANCE,
+        ),
     ):
         text = chunk.text
         if text:
